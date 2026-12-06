@@ -1127,6 +1127,7 @@ export const de = {
     }
   },
   "notebookPane": {
+    sharedWithMe: "Für mich freigegeben",
     "notebooks": "Notizbücher",
     "workspaceFallback": "Edge-Notizen-Arbeitsbereich",
     "backToList": "Zurück zur Notizliste",
@@ -1155,7 +1156,10 @@ export const de = {
       "discardingConflicts": "Cloud-Versionen werden verwendet",
       "retry": "{{count}} Synchronisierungselemente erfordern Aufmerksamkeit",
       "pending": "{{count}} ausstehend",
-      "synced": "Synchronisiert"
+      "synced": "Synchronisiert",
+      "uploadingProgress": "Wird hochgeladen {{uploaded}} / {{total}} ({{percent}}%)",
+      "confirmingUpload": "Upload wird bestätigt…",
+      "uploadConfirmed": "Upload bestätigt: {{filename}}"
     },
     "syncDetails": {
       "title": "Synchronisierungsdetails",
@@ -1178,6 +1182,9 @@ export const de = {
       "discardDescription": "Inhalte dieses Synchronisierungselements, die noch nicht hochgeladen wurden, werden dauerhaft gelöscht. Andere Notizen und Cloud-Daten sind nicht betroffen.",
       "reportIssue": "Problem melden",
       "reportTitlePrefix": "[Sync] Desktop-Synchronisierung erfordert Aufmerksamkeit",
+      "stagedResumableTitle": "Fortsetzbare Anhangs-Uploads",
+      "stagedResumableProgress": "{{uploaded}} / {{total}} ({{percent}}%) hochgeladen, wird beim nächsten Sync fortgesetzt",
+      "stagedPendingUpload": "Wartet auf Upload ({{total}})",
       "reportPasteField": "Der Bericht ist zu lang zum automatischen Ausfüllen. Kopiere den folgenden Text in das Feld „{{field}}“ auf GitHub.",
       "reportCopyField": "Inhalt für „{{field}}“ kopieren",
       "operations": {
@@ -1640,7 +1647,8 @@ export const de = {
       "submissionRepository": "URL des einzureichenden GitHub-Repositorys",
       "precheck": "Vorabprüfung",
       "precheckRunning": "Vorabprüfung läuft…",
-      "precheckPassed": "Vorabprüfung bestanden. Ergänzen Sie licenseSpdx und sourceRevision in plugins/{{id}}.json und öffnen Sie einen Pull Request.",
+      "precheckPassedReady": "Vorabprüfung bestanden. Der Entwurf für plugins/{{id}}.json wurde automatisch ausgefüllt und kann als Pull Request eingereicht werden.",
+      "precheckPassed": "Vorabprüfung bestanden. Ergänzen Sie {{fields}} in plugins/{{id}}.json und öffnen Sie einen Pull Request.",
       "openSubmission": "Pull Request auf GitHub erstellen",
       "searchPlaceholder": "Plugins durchsuchen…",
       "installedOnly": "Nur installierte",
@@ -2902,6 +2910,7 @@ export const de = {
     "title": "Anhang-Manager",
     "fileCount": "{{count}} Dateien",
     "imageCount": "{{count}} Bilder",
+    "showingRecentCount": "Neueste {{count}} angezeigt",
     "filters": {
       "all": "Alle",
       "image": "Bilder",
@@ -3130,7 +3139,10 @@ export const de = {
       "imageCompressing": "Bild wird komprimiert",
       "imagePreparing": "Bild wird verarbeitet",
       "waitingToUpload": "Wartet auf Upload",
-      "fileUploading": "Datei wird hochgeladen"
+      "fileUploading": "Datei wird hochgeladen",
+      "uploadingProgress": "Wird hochgeladen {{percent}}% ({{uploaded}} / {{total}})",
+      "confirmingUpload": "Wird auf Server bestätigt…",
+      "uploadConfirmed": "Upload bestätigt"
     },
     "notebookFallback": "Notizbuch",
     "saveAndBack": "Speichern und zurück zur Liste",
@@ -3438,6 +3450,25 @@ export const de = {
     "homepageSelected": "Ausgewählte Startseite"
   },
   "sharing": {
+    publicTab: "Öffentlicher Link",
+    internalTab: "Für Benutzer freigeben",
+    internalTitle: "Interne Schreibschutz-Freigabe",
+    internalMemoHint: "Ausgewählte Benutzer dieser Instanz können diese Notiz und Anhänge schreibgeschützt ansehen.",
+    internalNotebookHint: "Ausgewählte Benutzer dieser Instanz können dieses Notizbuch (inkl. Unter-Notizbücher) und Notizen schreibgeschützt ansehen.",
+    internalSearchPlaceholder: "Benutzer- oder Anzeigenamen suchen",
+    internalAddAction: "Freigeben",
+    internalNoRecipients: "Keine anderen aktiven Benutzer zum Freigeben verfügbar.",
+    internalNoMatches: "Keine passenden Benutzer gefunden.",
+    internalSharedUsersTitle: "Freigegeben für",
+    internalEmpty: "Noch für keine Benutzer freigegeben.",
+    internalReadOnlyBadge: "Schreibgeschützt",
+    internalRevoke: "Entfernen",
+    internalShareFailed: "Interne Freigabe konnte nicht aktualisiert werden.",
+    sharedWithMeEmpty: "Es wurden noch keine Notizen für dich freigegeben.",
+    sharedWithMeOffline: "„Für mich freigegeben“ ist nur online im Schreibschutzmodus verfügbar.",
+    sharedWithMeOwner: "Von {{owner}}",
+    sharedWithMeReadOnlyHint: "Schreibgeschützte Freigabe. Bearbeitung und lokale Offline-Synchronisierung sind deaktiviert.",
+    sharedWithMeNotebooksAll: "Alle",
     "individual": "Link zu einzelner Notiz",
     "createIndividual": "Link zu einzelner Notiz erstellen",
     "qrCode": "QR-Code",
@@ -3613,6 +3644,9 @@ export const de = {
     "codeBlock": "Codeblock",
     "copyCode": "Code kopieren",
     "copyCodeLineHint": "{{shortcut}} kopiert die aktuelle Zeile",
+    "codeBlockActions": "Codeblock-Aktionen",
+    "syncCodeLanguageAll": "Sprache auf alle Codeblöcke anwenden",
+    "syncCodeLanguagePlaintext": "Sprache nur auf Klartextblöcke anwenden",
     "codeCopied": "Kopiert",
     "codeCopyFailed": "Kopieren fehlgeschlagen",
     "codeLanguage": "Codesprache",

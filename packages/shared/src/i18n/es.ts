@@ -1127,6 +1127,7 @@ export const es = {
     }
   },
   "notebookPane": {
+    sharedWithMe: "Compartido conmigo",
     "notebooks": "Libretas",
     "workspaceFallback": "Espacio de trabajo de notas Edge",
     "backToList": "Volver a la lista de notas",
@@ -1155,7 +1156,10 @@ export const es = {
       "discardingConflicts": "Usando versiones en la nube",
       "retry": "{{count}} elementos de sincronización requieren atención",
       "pending": "{{count}} pendientes",
-      "synced": "Sincronizado"
+      "synced": "Sincronizado",
+      "uploadingProgress": "Subiendo {{uploaded}} / {{total}} ({{percent}}%)",
+      "confirmingUpload": "Confirmando subida…",
+      "uploadConfirmed": "Subida confirmada: {{filename}}"
     },
     "syncDetails": {
       "title": "Detalles de sincronización",
@@ -1178,6 +1182,9 @@ export const es = {
       "discardDescription": "El contenido que no se haya subido de este elemento de sincronización se eliminará permanentemente. Las demás notas y los datos en la nube no se verán afectados.",
       "reportIssue": "Informar de un problema",
       "reportTitlePrefix": "[Sincronización] La sincronización de escritorio requiere atención",
+      "stagedResumableTitle": "Subidas de adjuntos reanudables",
+      "stagedResumableProgress": "Subido {{uploaded}} / {{total}} ({{percent}}%), se reanudará en la próxima sincronización",
+      "stagedPendingUpload": "Esperando subida ({{total}})",
       "reportPasteField": "El informe es demasiado largo para rellenar el campo automáticamente. Copia el texto de abajo en el campo «{{field}}» de GitHub.",
       "reportCopyField": "Copiar el contenido de «{{field}}»",
       "operations": {
@@ -1640,7 +1647,8 @@ export const es = {
       "submissionRepository": "URL del repositorio de GitHub para enviar",
       "precheck": "Comprobación previa",
       "precheckRunning": "Comprobando…",
-      "precheckPassed": "Comprobación previa superada. Completa licenseSpdx y sourceRevision en plugins/{{id}}.json y abre un pull request.",
+      "precheckPassedReady": "Comprobación previa superada. El borrador de plugins/{{id}}.json se completó automáticamente y está listo para abrir un pull request.",
+      "precheckPassed": "Comprobación previa superada. Completa {{fields}} en plugins/{{id}}.json y abre un pull request.",
       "openSubmission": "Crear pull request en GitHub",
       "searchPlaceholder": "Buscar complementos…",
       "installedOnly": "Solo instalados",
@@ -2902,6 +2910,7 @@ export const es = {
     "title": "Gestor de archivos adjuntos",
     "fileCount": "{{count}} archivos",
     "imageCount": "{{count}} imágenes",
+    "showingRecentCount": "Mostrando los últimos {{count}}",
     "filters": {
       "all": "Todos",
       "image": "Imágenes",
@@ -3130,7 +3139,10 @@ export const es = {
       "imageCompressing": "Comprimiendo imagen",
       "imagePreparing": "Procesando imagen",
       "waitingToUpload": "Esperando para subir",
-      "fileUploading": "Subiendo archivo"
+      "fileUploading": "Subiendo archivo",
+      "uploadingProgress": "Subiendo {{percent}}% ({{uploaded}} / {{total}})",
+      "confirmingUpload": "Confirmando en el servidor…",
+      "uploadConfirmed": "Subida confirmada"
     },
     "notebookFallback": "Cuaderno",
     "saveAndBack": "Guardar y volver a la lista",
@@ -3438,6 +3450,25 @@ export const es = {
     "homepageSelected": "Página de inicio seleccionada"
   },
   "sharing": {
+    publicTab: "Enlace público",
+    internalTab: "Compartir con usuarios",
+    internalTitle: "Uso compartido interno de solo lectura",
+    internalMemoHint: "Los usuarios seleccionados en esta instancia pueden ver esta nota y sus adjuntos en modo solo lectura.",
+    internalNotebookHint: "Los usuarios seleccionados en esta instancia pueden ver este cuaderno (incluidos subcuadernos) y sus notas en modo solo lectura.",
+    internalSearchPlaceholder: "Buscar usuario o nombre visible",
+    internalAddAction: "Compartir",
+    internalNoRecipients: "No hay otros usuarios activos disponibles para compartir.",
+    internalNoMatches: "No se encontraron usuarios coincidentes.",
+    internalSharedUsersTitle: "Compartido con",
+    internalEmpty: "Aún no se ha compartido con ningún usuario.",
+    internalReadOnlyBadge: "Solo lectura",
+    internalRevoke: "Quitar",
+    internalShareFailed: "No se pudo actualizar el uso compartido interno. Inténtalo de nuevo.",
+    sharedWithMeEmpty: "Todavía no se te ha compartido ninguna nota.",
+    sharedWithMeOffline: "\"Compartido conmigo\" solo está disponible en línea en modo de solo lectura.",
+    sharedWithMeOwner: "De {{owner}}",
+    sharedWithMeReadOnlyHint: "Nota compartida en modo solo lectura. La edición y la sincronización sin conexión están desactivadas.",
+    sharedWithMeNotebooksAll: "Todo",
     "individual": "Enlace individual de la nota",
     "createIndividual": "Crear enlace individual de la nota",
     "qrCode": "Código QR",
@@ -3613,6 +3644,9 @@ export const es = {
     "codeBlock": "Bloque de código",
     "copyCode": "Copiar código",
     "copyCodeLineHint": "{{shortcut}} copia la línea actual",
+    "codeBlockActions": "Acciones del bloque de código",
+    "syncCodeLanguageAll": "Aplicar idioma a todos los bloques de código",
+    "syncCodeLanguagePlaintext": "Aplicar idioma solo a los bloques de texto plano",
     "codeCopied": "Copiado",
     "codeCopyFailed": "Error al copiar",
     "codeLanguage": "Lenguaje de programación",

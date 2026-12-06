@@ -35,7 +35,14 @@ import {
   normalizeStagedResourcePart,
   remapStagedResourceMetadata,
 } from "./staged-resource.mjs";
-import { cacheStagedResourceBytes, listPendingStagedResources, listStagedResourceMetadata, readStagedResourceMetadata, recordStagedResourceAlias } from "./staged-resource-alias.mjs";
+import {
+  cacheStagedResourceBytes,
+  listPendingStagedResources,
+  listStagedResourceMetadata,
+  readStagedResourceMetadata,
+  recordStagedResourceAlias,
+  recordStagedResourceUploadSession,
+} from "./staged-resource-alias.mjs";
 import {
   isMountedDiskImageVolume,
   isMountedInstallerPath,
@@ -61,6 +68,7 @@ import { readDesktopDeviceModel } from "./desktop-device-model.mjs";
 import { createRendererStartupGuard } from "./renderer-startup-guard.mjs";
 import { waitForChildProcessSpawn } from "./child-process-start.mjs";
 import { ScheduledTaskScheduler } from "./scheduled-task-scheduler.mjs";
+import { createDesktopConnectorExecutor, registerConnectorIpc } from "./connector-executor.mjs";
 import { desktopMenuCopy, screenshotRegionCopy } from "./desktop-menu.mjs";
 import { desktopDialogCopy, formatDesktopCopy } from "./desktop-copy.mjs";
 import { createHeadingShortcutGuard } from "./heading-shortcut.mjs";
@@ -211,6 +219,23 @@ const scheduledTaskScheduler = new ScheduledTaskScheduler({
     message: error instanceof Error ? error.message : String(error),
   }),
 });
+const pendingConnectorScheduleRuns = [];
+const sendConnectorScheduleRun = (task, scheduledFor) => {
+  const payload = { task, scheduledFor: scheduledFor.toISOString() };
+  if (!mainWindow || mainWindow.isDestroyed() || !rendererReady) {
+    pendingConnectorScheduleRuns.push(payload);
+    return;
+  }
+  mainWindow.webContents.send("desktop:connector-schedule-run", payload);
+};
+const connectorScheduler = new ScheduledTaskScheduler({
+  onRun: async (task, scheduledFor) => sendConnectorScheduleRun(task, scheduledFor),
+  onError: (error, task) => void writeDiagnostic("connector.scheduler-error", {
+    taskId: task?.id,
+    message: error instanceof Error ? error.message : String(error),
+  }),
+});
+const desktopConnectorExecutor = createDesktopConnectorExecutor();
 const updateCheckIntervalMs = 60 * 60 * 1_000;
 const updateCheckFocusThrottleMs = 15 * 60 * 1_000;
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
@@ -890,6 +915,9 @@ const flushPendingScheduledTaskRuns = () => {
   if (!rendererReady || !mainWindow || mainWindow.isDestroyed()) return;
   while (pendingScheduledTaskRuns.length > 0) {
     mainWindow.webContents.send("desktop:scheduled-task", pendingScheduledTaskRuns.shift());
+  }
+  while (pendingConnectorScheduleRuns.length > 0) {
+    mainWindow.webContents.send("desktop:connector-schedule-run", pendingConnectorScheduleRuns.shift());
   }
 };
 
@@ -1944,6 +1972,13 @@ const startApplication = async () => {
     await scheduledTaskScheduler.reconcile(tasks);
     return { scheduled: scheduledTaskScheduler.entries.size };
   });
+  registerConnectorIpc(ipcMain, desktopConnectorExecutor, {
+    isAllowedSender: (event) => event.sender === mainWindow?.webContents,
+    onSyncSchedules: async (tasks) => {
+      await connectorScheduler.reconcile(tasks);
+      return { scheduled: connectorScheduler.entries.size };
+    },
+  });
   ipcMain.handle("desktop:record-renderer-error", async (event, details) => {
     if (!isAppRendererSender(event)) throw new Error("Renderer diagnostics must come from the main window");
     await writeDiagnostic("renderer.react-error", normalizeDesktopDiagnostic(details));
@@ -2272,6 +2307,11 @@ const startApplication = async () => {
     const result = await recordStagedResourceAlias(stagedResourceDirectory(), id, uploadedUrl);
     await restrictFile(join(stagedResourceDirectory(), `${id}.json`));
     return { id: result.id, resourceId: result.resourceId };
+  });
+  ipcMain.handle("desktop:record-staged-resource-upload-session", async (_event, id, uploadSession) => {
+    const result = await recordStagedResourceUploadSession(stagedResourceDirectory(), id, uploadSession);
+    await restrictFile(join(stagedResourceDirectory(), `${id}.json`));
+    return { id: result.id, uploadSession: result.uploadSession ?? null };
   });
   ipcMain.handle("desktop:remap-staged-resource-memo-ids", async (_event, mappings) => {
     if (!Array.isArray(mappings) || mappings.length === 0) return { updated: 0 };

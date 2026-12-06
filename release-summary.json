@@ -1,41 +1,35 @@
 {
-  "version": "2.39.0",
+  "version": "2.43.0",
   "changes": {
     "en-US": [
-      "Added native Chinese word segmentation and relaxed multi-term matching to note search, improving recall for multi-word and out-of-order queries while reducing D1 row reads.",
-      "Added spreadsheet import to \"Import from other apps\" on Web and desktop, letting you preview CSV and XLSX worksheets, confirm headers and field types, and import them as editable table notes. Thanks to @sivdead (#955).",
-      "Added download counts, update timestamps, and sorting to the plugin marketplace, switched community plugin submissions to a prefilled GitHub PR workflow, and unified official plugin author metadata.",
-      "Added theme manifest support for styling rich-text code block backgrounds, text colors, and syntax palettes independently, enabling dark code blocks inside light themes. Thanks to @JeffordCong (#951).",
-      "Upgraded the theme customization API and semantic theme runtime with improved marketplace theme previews and multi-window theme synchronization on desktop.",
-      "Added automatic scroll tracking to the pinned note table of contents and public share page outline on Web so the active section stays in view while reading. Thanks to @tankle0 (#959).",
-      "Fixed Cloudflare R2 resource downloads returning corrupted responses due to a R2ObjectBody.blob() property collision, restoring image previews, post-refresh image loading, and resource downloads.",
-      "Fixed whiteboard notes dropping trailing edits when switching or closing notes, stale sync bases, and desktop scene cache errors.",
-      "Fixed Web AI assistant tool calls failing on plain HTTP non-secure origins when crypto.randomUUID is unavailable and narrowed CORS error classification to avoid false positives.",
-      "Fixed vertical misalignment between task list checkboxes and text in the iOS editor."
+      "Added External Connectors (Beta) supporting Notion, Feishu Docs, and Email IMAP (desktop and self-hosted Docker) with scheduled bidirectional sync and conflict guards, MCP tools for connector setup and syncing, linked connector badges in note cards and the editor header, and removed the Beta badge from Whiteboard.",
+      "Added internal read-only sharing (Phase 1) for multi-user instances, allowing notes and notebooks to be shared read-only with workspace members under a new 'Shared with me' sidebar view; self-hosted instances should apply database migrations through 0112.",
+      "Added Chinese word segmentation and relaxed search matching to local offline mirrors across Web, desktop, Android, and iOS to match server-side search behavior.",
+      "Normalized common code block language aliases (such as js, ts, py, sh, and yml) for highlighting and added one-click note-wide language sync (all blocks or plain-text blocks only) to the code block menu. Thanks to @lacioris (#978).",
+      "Fixed the Assets view on desktop and Web showing only the cached 500-item count instead of the server-wide attachment summary, automatically refreshing after background sync and indicating when only the latest items are shown.",
+      "Optimized note scrolling and outline active-heading scroll tracking to reduce layout thrashing on long notes.",
+      "Fixed strikethrough formatting being dropped when importing notes from Evernote, Flomo, or HTML. Thanks to @jayhemnani9910 (#970).",
+      "Fixed the Web Clipper extension failing to save pages with titles longer than 160 characters (such as X posts) by safely clamping memo titles while keeping the full heading in the note body."
     ],
     "zh-CN": [
-      "优化笔记搜索体验，新增原生中文分词与多词宽松匹配，改善中文多词与乱序检索召回并降低 D1 行读取消耗。",
-      "Web 与桌面端的「从其他应用导入」新增电子表格导入入口，支持将 CSV 与 XLSX 工作表预览、确认表头与字段类型后导入为可编辑的多维表格笔记。感谢 @sivdead（#955）。",
-      "插件市场新增下载量、更新时间展示与多种排序方式，社区插件提交改为自动预填 GitHub PR 流程，并统一官方插件作者信息展示。",
-      "主题清单现支持独立配置富文本代码块背景色、文字色与语法高亮方案，便于在浅色主题中搭配深色代码块。感谢 @JeffordCong（#951）。",
-      "升级主题定制 API 与语义化主题运行时，支持插件市场主题预览与桌面多窗口间的主题状态同步。",
-      "Web 端笔记正文右侧固定目录与笔记分享页目录现支持随内容区域阅读进度自动滚动高亮。感谢 @tankle0（#959）。",
-      "修复 Cloudflare R2 后端因 R2ObjectBody.blob() 方法名冲突导致图片预览、刷新后图片加载及资源下载返回异常内容的问题。",
-      "修复白板编辑切换或关闭笔记时可能丢失尾部改动、同步基线错位以及桌面端场景缓存异常的问题。",
-      "修复明文 HTTP 非安全上下文下因缺少 crypto.randomUUID 导致网页版 AI 助手工具调用失败并被误报为 CORS 错误的问题。",
-      "修复 iOS 端任务列表勾选框与文字显示错行的问题。"
+      "新增「连接器」（Beta）能力：支持接入 Notion、飞书文档与邮箱 IMAP（桌面端及自托管 Docker），提供通用定时双向同步与冲突保护、MCP 连接器配置与同步工具，并在笔记卡片与编辑器顶栏显示关联连接器徽章；同时移除白板的 Beta 标识。",
+      "多用户实例新增站内只读共享（Phase 1）：支持将单篇笔记或笔记本只读共享给同实例成员，并在侧边栏新增「与我共享」视图；自托管实例升级时请应用截至 0112 的数据库迁移。",
+      "Web、桌面端、Android 与 iOS 客户端本地离线镜像搜索支持中文分词与宽松匹配，与服务端检索行为保持一致。",
+      "代码块支持常见语言别名（如 js、ts、py、sh、yml 等）自动归一化与高亮识别，并在代码块操作菜单中新增「应用到全部代码块 / 仅纯文本代码块」的一键同步功能。感谢 @lacioris（#978）。",
+      "修复桌面端与 Web 端「附件管理」在存在本地缓存时仅统计前 500 条而非服务器全量统计的问题，后台刷新完成后自动更新列表与统计并在超出显示上限时标注当前展示条数。",
+      "优化长笔记滚动与目录大纲滚动跟踪性能，减少滚动时的布局抖动与重排开销。",
+      "修复从印象笔记、Flomo 或 HTML 导入笔记时丢失删除线格式的问题。感谢 @jayhemnani9910（#970）。",
+      "修复浏览器剪藏插件保存 X 等长标题网页时因超过 160 字符限制而失败的问题，自动按字符边界截断标题并在正文首行保留完整原标题。"
     ],
     "ja": [
-      "ノート検索にネイティブの中国語分かち書きと複数語の柔軟な一致を追加し、複数キーワードや順不同での検索精度を高めつつ D1 の行読み取り負荷を軽減しました。",
-      "Web 版とデスクトップ版の「他のアプリからインポート」にスプレッドシート取り込みを追加し、CSV / XLSX シートのプレビューと列・型確認を経て編集可能なテーブルノートとしてインポートできるようになりました。@sivdead（#955）に感謝します。",
-      "プラグインマーケットプレイスにダウンロード数・更新日時の表示と並び替え機能を追加し、コミュニティプラグイン申請を事前入力済みの GitHub PR フローへ刷新するとともに、公式プラグインの作者表示を統一しました。",
-      "テーママニフェストでリッチテキストのコードブロック背景色・文字色・シンタックスハイライトを個別に指定できるようになり、ライトテーマ内でダークなコードブロックを構成可能になりました。@JeffordCong（#951）に感謝します。",
-      "テーマカスタマイズ API とセマンティックテーマランタイムを強化し、マーケットプレイスのテーマプレビュー表示とデスクトップ複数ウィンドウ間のテーマ同期に対応しました。",
-      "Web 版ノートの固定目次と公開共有ページの目次が、本文のスクロール位置に合わせて自動追従するようになりました。@tankle0（#959）に感謝します。",
-      "Cloudflare R2 環境で R2ObjectBody.blob() メソッド名の衝突により画像プレビュー・再読み込み後の画像表示・リソース取得が壊れる不具合を修正しました。",
-      "ホワイトボード編集時にノート切り替えや終了で直前の変更が失われる問題、同期ベースのずれ、およびデスクトップ版のシーンキャッシュ不具合を修正しました。",
-      "平文 HTTP の非セキュア環境で crypto.randomUUID が利用できず Web 版 AI アシスタントのツール呼び出しが失敗し CORS エラーと誤判定される問題を修正しました。",
-      "iOS 版エディタでタスクリストのチェックボックスとテキストが縦方向にずれて表示される不具合を修正しました。"
+      "外部コネクター（Beta）を追加し、Notion・Feishu Docs・メール IMAP（デスクトップおよびセルフホスト Docker）の定期双方向同期と競合保護、MCP ツール、ノートカード・エディター上部の連携バッジに対応しました。あわせてホワイトボードの Beta 表示を削除しました。",
+      "マルチユーザー環境向けにインスタンス内の読み取り専用共有（Phase 1）を追加し、ノートやノートブックをメンバーと共有してサイドバーの「共有アイテム」から閲覧できるようにしました。セルフホスト環境ではマイグレーション 0112 まで適用してください。",
+      "Web・デスクトップ・Android・iOS のローカルオフラインミラー検索で中国語の分かち書きと緩和検索に対応し、サーバー側と一貫した検索体験にしました。",
+      "コードブロックの一般的な言語エイリアス（js、ts、py、sh、yml など）を自動正規化し、メニューからノート内の全コードブロックまたはプレーンテキストのみへ言語を一括同期できるようにしました。",
+      "デスクトップおよび Web の添付ファイル管理でローカルキャッシュ時にサーバー全体の統計が表示されない不具合を修正し、バックグラウンド同期後に自動更新されるようにしました。",
+      "長文ノートのスクロールと目次のアクティブ見出し追従のパフォーマンスを最適化しました。",
+      "Evernote・Flomo・HTML からのノート取り込み時に取り消し線が失われる不具合を修正しました。",
+      "Web Clipper 拡張機能で 160 文字を超えるタイトルのページ（X 投稿など）の保存が失敗する不具合を修正し、タイトルを安全に切り詰めつつ本文見出しに全文を保持するようにしました。"
     ]
   }
 }
